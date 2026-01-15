@@ -1,53 +1,53 @@
-# DAO Uygulaması
+# DAO Application
 
-Merkeziyetsiz Özerk Organizasyon (DAO) uygulaması - Kullanıcılar cüzdan bağlayabilir, anket oluşturabilir ve oy kullanabilir.
+Decentralized Autonomous Organization (DAO) application - Users can connect wallets, create polls, and vote. 
 
-## 🎯 Özellikler
+## 🎯 Features
 
-- ✅ MetaMask cüzdan bağlantısı
-- ✅ Anket/Teklif oluşturma
-- ✅ Tekliflere oy verme
-- ✅ Blockchain üzerinde şeffaf kayıt
-- ✅ 7 günlük oylama süresi
+- ✅ MetaMask wallet connection
+- ✅ Poll/Proposal creation
+- ✅ Voting on proposals
+- ✅ Transparent recording on blockchain
+- ✅ 7-day voting period
 
-## 🛠️ Teknoloji Stack
+## 🛠️ Technology Stack
 
-- **Frontend**: Next.js 14 + TypeScript + React 18
+- **Frontend**: Next. js 14 + TypeScript + React 18
 - **Smart Contracts**: Solidity 0.8.20
 - **Development Framework**: Hardhat
 - **Web3 Library**: ethers.js v6
-- **Blockchain**: Ethereum (Sepolia Testnet)
+- **Blockchain**:  Ethereum (Sepolia Testnet)
 
-## 📁 Proje Yapısı
+## 📁 Project Structure
 
 ```
 alchemy_finalproject/
-├── contracts/          # Solidity smart contract'lar
-│   └── DAO.sol        # Ana DAO contract'ı
-├── scripts/           # Deployment scriptleri
-│   └── deploy.js      # Contract deployment
-├── test/              # Smart contract testleri
-│   └── DAO.test.js    # DAO testleri
-├── frontend/          # Next.js uygulaması
+├── contracts/          # Solidity smart contracts
+│   └── DAO. sol        # Main DAO contract
+├── scripts/           # Deployment scripts
+│   └── deploy. js      # Contract deployment
+├── test/              # Smart contract tests
+│   └── DAO.test.js    # DAO tests
+├── frontend/          # Next. js application
 │   ├── src/
 │   │   ├── app/       # Next.js App Router
-│   │   └── components/# React componentleri
-│   └── public/        # Statik dosyalar
-├── hardhat.config.js  # Hardhat konfigürasyonu
-└── package.json       # Proje bağımlılıkları
+│   │   └── components/# React components
+│   └── public/        # Static files
+├── hardhat.config. js  # Hardhat configuration
+└── package.json       # Project dependencies
 ```
 
-## 🚀 Kurulum
+## 🚀 Installation
 
-### 1. Bağımlılıkları Yükleyin
+### 1. Install Dependencies
 
-Ana dizinde:
+In the root directory:
 
 ```bash
 npm install
 ```
 
-Frontend için:
+For the frontend:
 
 ```bash
 cd frontend
@@ -55,183 +55,180 @@ npm install
 cd ..
 ```
 
-### 2. Ortam Değişkenlerini Ayarlayın
+### 2. Configure Environment Variables
 
-`.env.example` dosyasını `.env` olarak kopyalayın:
+Copy `.env.example` to `.env`:
 
 ```bash
 cp .env.example .env
 ```
 
-`.env` dosyasını düzenleyin:
+Edit the `.env` file:
 
 ```env
 SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/YOUR-API-KEY
 PRIVATE_KEY=your-private-key-here
 ```
 
-> ⚠️ **Uyarı**: `.env` dosyasını asla git'e commit etmeyin!
+> ⚠️ **Warning**: Never commit the `.env` file to git!
 
-### 3. Smart Contract'ı Derleyin
+### 3.  Compile the Smart Contract
 
 ```bash
 npm run compile
 ```
 
-### 4. Testleri Çalıştırın
+### 4. Run Tests
 
 ```bash
 npm test
 ```
 
-### 5. Smart Contract'ı Deploy Edin
+### 5. Deploy the Smart Contract
 
-Yerel Hardhat ağına deploy:
+Deploy to local Hardhat network:
 
 ```bash
-npx hardhat node  # Bir terminal penceresinde
-npm run deploy    # Başka bir terminal penceresinde
+npx hardhat node  # In one terminal window
+npm run deploy    # In another terminal window
 ```
 
-Sepolia testnet'e deploy:
+Deploy to Sepolia testnet:
 
 ```bash
 npm run deploy -- --network sepolia
 ```
 
-Deploy edilen contract adresini not alın!
+Note the deployed contract address! 
 
-### 6. Frontend Konfigürasyonu
+### 6. Frontend Configuration
 
-`frontend/.env.local.example` dosyasını `frontend/.env.local` olarak kopyalayın:
+Copy `frontend/.env.local.example` to `frontend/.env.local`:
 
 ```bash
 cd frontend
-cp .env.local.example .env.local
+cp .env.local.example . env.local
 ```
 
-Deploy edilmiş contract adresini ekleyin:
+Add the deployed contract address:
 
 ```env
 NEXT_PUBLIC_CONTRACT_ADDRESS=0xYourContractAddress
 ```
 
-### 7. Frontend'i Başlatın
+### 7. Start the Frontend
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Uygulama http://localhost:3000 adresinde çalışacaktır.
+The application will run at http://localhost:3000.
 
-## 🎮 Kullanım
+## 🎮 Usage
 
-1. **MetaMask Kurulumu**
+1. **MetaMask Setup**
+   - Install the MetaMask browser extension
+   - Connect to Sepolia testnet
+   - Get test ETH: https://sepoliafaucet.com
 
-   - MetaMask tarayıcı eklentisini yükleyin
-   - Sepolia testnet'e bağlanın
-   - Test ETH alın: https://sepoliafaucet.com
+2. **Connect Wallet**
+   - Open the application
+   - Click the "Connect Wallet" button
+   - Approve in MetaMask
 
-2. **Cüzdan Bağlama**
+3. **Create Proposal**
+   - Go to "Create New Proposal" section
+   - Write a description
+   - Confirm the transaction
 
-   - Uygulamayı açın
-   - "Cüzdan Bağla" butonuna tıklayın
-   - MetaMask'ta onaylayın
+4. **Vote**
+   - View active proposals
+   - Click on the proposal you want to vote on
+   - Confirm the transaction
 
-3. **Teklif Oluşturma**
-
-   - "Yeni Teklif Oluştur" bölümüne gidin
-   - Açıklama yazın
-   - İşlemi onaylayın
-
-4. **Oy Kullanma**
-   - Aktif teklifleri görüntüleyin
-   - Oy vermek istediğiniz teklife tıklayın
-   - İşlemi onaylayın
-
-## 📝 Smart Contract Fonksiyonları
+## 📝 Smart Contract Functions
 
 ### `createProposal(string description)`
 
-Yeni bir teklif oluşturur.
+Creates a new proposal.
 
-- **Parametreler**: Teklif açıklaması
-- **Döndürür**: Teklif ID'si
+- **Parameters**:  Proposal description
+- **Returns**:  Proposal ID
 
 ### `vote(uint256 proposalId)`
 
-Bir teklife oy verir.
+Votes on a proposal.
 
-- **Parametreler**: Teklif ID'si
-- **Kısıtlamalar**: Her adres sadece bir kez oy verebilir
+- **Parameters**: Proposal ID
+- **Constraints**: Each address can only vote once
 
 ### `getProposal(uint256 proposalId)`
 
-Teklif detaylarını getirir.
+Retrieves proposal details.
 
-- **Döndürür**: ID, açıklama, oy sayısı, deadline, durum, oluşturan
+- **Returns**: ID, description, vote count, deadline, status, creator
 
 ### `hasVoted(uint256 proposalId, address voter)`
 
-Bir adresin oy verip vermediğini kontrol eder.
+Checks if an address has voted. 
 
-## 🧪 Test
+## 🧪 Testing
 
-Tüm testleri çalıştırın:
+Run all tests:
 
 ```bash
 npm test
 ```
 
-Belirli bir test dosyasını çalıştırın:
+Run a specific test file:
 
 ```bash
 npx hardhat test test/DAO.test.js
 ```
 
-Test kapsamını görüntüleyin:
+View test coverage:
 
 ```bash
 npx hardhat coverage
 ```
 
-## 🔒 Güvenlik
+## 🔒 Security
 
-- Private key'lerinizi asla paylaşmayın
-- `.env` dosyasını git'e eklemeyin
-- Ana ağa deploy etmeden önce kapsamlı testler yapın
-- Smart contract'ı profesyonel bir audit'ten geçirin
+- Never share your private keys
+- Don't add the `.env` file to git
+- Perform comprehensive tests before deploying to mainnet
+- Have the smart contract professionally audited
 
 ## 🛣️ Roadmap
 
-- [ ] Token bazlı oylama sistemi
-- [ ] Teklif yürütme mekanizması
-- [ ] Çok seçenekli oylamalar
-- [ ] Delegasyon sistemi
-- [ ] Zaman kilitli tokenlar
-- [ ] IPFS ile teklif detayları
-- [ ] Mobil responsive tasarım iyileştirmeleri
+- [ ] Token-based voting system
+- [ ] Proposal execution mechanism
+- [ ] Multi-choice voting
+- [ ] Delegation system
+- [ ] Time-locked tokens
+- [ ] Proposal details with IPFS
+- [ ] Mobile responsive design improvements
 
-## 📄 Lisans
+## 📄 License
 
 MIT License
 
-## 🤝 Katkıda Bulunma
+## 🤝 Contributing
 
-1. Fork edin
-2. Feature branch oluşturun (`git checkout -b feature/amazing-feature`)
-3. Değişikliklerinizi commit edin (`git commit -m 'Add amazing feature'`)
-4. Branch'inizi push edin (`git push origin feature/amazing-feature`)
-5. Pull Request açın
+1. Fork it
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push your branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## 📞 İletişim
+## 📞 Contact
 
-Sorularınız için issue açabilirsiniz.
+You can open an issue for your questions.
 
-## 🙏 Teşekkürler
+## 🙏 Acknowledgments
 
 - Alchemy University
-- Hardhat Ekibi
+- Hardhat Team
 - OpenZeppelin
-- Ethereum Topluluğu
+- Ethereum Community
