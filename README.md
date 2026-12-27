@@ -1,6 +1,10 @@
 # DAO Application
 
-Decentralized Autonomous Organization (DAO) application - Users can connect wallets, create polls, and vote. 
+A small voting board on Ethereum. Anyone can write a proposal, each wallet can vote on it once, and voting closes after seven days.
+
+Live: https://dao-alchemy.vercel.app
+
+When no contract is deployed at the configured address, the site opens as a clearly labelled demo board that runs only in the browser tab.
 
 ## 🎯 Features
 
@@ -12,7 +16,7 @@ Decentralized Autonomous Organization (DAO) application - Users can connect wall
 
 ## 🛠️ Technology Stack
 
-- **Frontend**: Next. js 14 + TypeScript + React 18
+- **Frontend**: Next.js 16 + TypeScript + React 19
 - **Smart Contracts**: Solidity 0.8.20
 - **Development Framework**: Hardhat
 - **Web3 Library**: ethers.js v6
@@ -25,14 +29,15 @@ alchemy_finalproject/
 ├── contracts/          # Solidity smart contracts
 │   └── DAO. sol        # Main DAO contract
 ├── scripts/           # Deployment scripts
-│   └── deploy. js      # Contract deployment
+│   ├── deploy.js       # Contract deployment
+│   └── deploy-with-metamask.js  # Sepolia deployment from MetaMask
 ├── test/              # Smart contract tests
 │   └── DAO.test.js    # DAO tests
 ├── frontend/          # Next. js application
 │   ├── src/
 │   │   ├── app/       # Next.js App Router
-│   │   └── components/# React components
-│   └── public/        # Static files
+│   │   ├── components/# React components
+│   │   └── lib/       # Contract, wallet and demo board access
 ├── hardhat.config. js  # Hardhat configuration
 └── package.json       # Project dependencies
 ```
@@ -99,7 +104,13 @@ Deploy to Sepolia testnet:
 npm run deploy -- --network sepolia
 ```
 
-Note the deployed contract address! 
+Or deploy to Sepolia from MetaMask, without putting a private key in a file:
+
+```bash
+npm run deploy:metamask
+```
+
+Note the deployed contract address.
 
 ### 6. Frontend Configuration
 
@@ -107,7 +118,7 @@ Copy `frontend/.env.local.example` to `frontend/.env.local`:
 
 ```bash
 cd frontend
-cp .env.local.example . env.local
+cp .env.local.example .env.local
 ```
 
 Add the deployed contract address:
@@ -124,6 +135,8 @@ npm run dev
 ```
 
 The application will run at http://localhost:3000.
+
+On Vercel, set the project's Root Directory to `frontend` and the framework to Next.js.
 
 ## 🎮 Usage
 

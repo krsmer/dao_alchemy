@@ -17,3 +17,5 @@ frontend/.env.local
 
 # MacOS
 .DS_Store
+frontend/*.tsbuildinfo
+.vercel

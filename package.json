@@ -6,10 +6,10 @@
     "compile": "hardhat compile",
     "test": "hardhat test",
     "deploy": "hardhat run scripts/deploy.js",
+    "deploy:metamask": "node scripts/deploy-with-metamask.js",
     "dev": "cd frontend && npm run dev",
     "build": "cd frontend && npm install && npm run build",
-    "start": "cd frontend && npm start",
-    "vercel-build": "cd frontend && npm install && npm run build"
+    "start": "cd frontend && npm start"
   },
   "keywords": [
     "dao",
