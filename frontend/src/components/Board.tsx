@@ -22,6 +22,7 @@ const nowInSeconds = () => Math.floor(Date.now() / 1000)
 export default function Board() {
   const [mode, setMode] = useState<Mode>('checking')
   const [deployedAt, setDeployedAt] = useState<string | null>(null)
+  const [noContract, setNoContract] = useState(false)
   const [account, setAccount] = useState<string | null>(null)
   const [proposals, setProposals] = useState<Proposal[] | null>(null)
   const [busy, setBusy] = useState<{ id: number | 'new'; label: string } | null>(null)
@@ -44,7 +45,9 @@ export default function Board() {
   const connect = useCallback(async () => {
     try {
       const chain = await loadChain()
-      if (await chain.isDeployed()) {
+      const deployed = await chain.isDeployed()
+      setNoContract(!deployed)
+      if (deployed) {
         setDeployedAt(chain.contractAddress)
         const accounts = (await getEthereum()?.request({ method: 'eth_accounts' })) as string[] | undefined
         const wallet = accounts?.[0] ?? null
@@ -125,6 +128,8 @@ export default function Board() {
   }
 
   const isDemo = mode === 'sandbox'
+  // Not true for a visitor who opens the demo from the live board or while Sepolia is unreachable.
+  const walletOff = isDemo && noContract
   const openCount = proposals?.filter((proposal) => proposal.deadline > now).length ?? 0
 
   return (
@@ -146,6 +151,7 @@ export default function Board() {
           (account ? <code className="account" title={account}>{shortAddress(account)}</code> : (
             <button className="button" onClick={connectWallet}>Connect wallet</button>
           ))}
+        {walletOff && <button className="button off" disabled aria-describedby="wallet-off">Wallet off for now</button>}
       </header>
 
       <main id="board">
@@ -158,8 +164,9 @@ export default function Board() {
 
           {isDemo && (
             <p className="sandbox" role="note">
-              <strong>This is a demo.</strong> The proposals are samples and your marks stay in this tab. Nothing is sent
-              to a blockchain.
+              <strong>This is a demo.</strong>{' '}
+              {walletOff && <><span id="wallet-off">Connecting a wallet is turned off for now.</span>{' '}</>}
+              The proposals are samples and your marks stay in this tab. Nothing is sent to a blockchain.
               {deployedAt && <button className="link" onClick={() => switchTo('chain')}>Back to the live board</button>}
             </p>
           )}

@@ -4,7 +4,7 @@ A small voting board on Ethereum. Anyone can write a proposal, each wallet can v
 
 Live: https://dao-alchemy.vercel.app
 
-When no contract is deployed at the configured address, the site opens as a clearly labelled demo board that runs only in the browser tab.
+When no contract is deployed at the configured address, the site opens as a clearly labelled demo board that runs only in the browser tab. Connecting a wallet is turned off there, and the page says so.
 
 ## 🎯 Features
 
